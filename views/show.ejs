@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/main.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="header">
+        <%- include("partials/logo.ejs")%>
+        <div class="nav">
+            <a href="/posts/new">Create Post</a>
+        </div>
+    </div>
+
+    <h1><%= post.title %></h1>
+    <h4><%= post.author %></h4>
+    <p><%=post.content %></p>
+    <form action="/posts/<%=post.uuid%>/edit" method="POST">
+        <button type="submit">Edit</button>
+    </form>
+
+    <form action="/posts/<%=post.uuid%>/delete" method="POST">
+        <button type="submit">Delete</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+
+    <%- include("partials/footer.ejs")%>
+</body>
+</html>

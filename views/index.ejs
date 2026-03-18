@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/main.css">
+    <title>That Penguin Blog</title>
+</head>
+<body>
+
+    <div class="header">
+        <%- include("partials/logo.ejs")%>
+        <div class="nav">
+            <a href="/posts/new">Create Post</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="main-content">
+            <h1>WELCOME TO THAT PENGUIN BLOG!</h1>
+            <div class="new-blog"><a href="/posts/new">Create a New Post</a></div>
+            <div class="post-dashboard">
+                <div class="grid-container">
+                    <% if(posts.length !== 0){ %>
+                        <div>Title</div>
+                        <div>Author</div>
+                        <div>Options</div>
+                        <% for(let i = 0; i < posts.length; i++ ){ %>
+                            <div>
+                                <a href="/posts/<%=posts[i].uuid %>" ><%= posts[i].title %></a>
+                            </div>
+                            <div>
+                                <%= posts[i].author %>
+                            </div>
+                            <div class="options-flex">
+                                <div><a href="/posts/<%=posts[i].uuid %>">View</a></div>
+                                <div>
+                                    <form action="/posts/<%=posts[i].uuid%>/edit" method="POST">
+                                        <button type="submit">Edit</button>
+                                    </form>
+                                </div>
+                                <div>
+                                    <form action="/posts/<%=posts[i].uuid%>/delete" method="POST">
+                                        <button type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        <% }%>
+                    <% } else{ %>
+                        <div class="no-post">No posts yet!</div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- include("partials/footer.ejs") %>
+    
+</body>
+</html>

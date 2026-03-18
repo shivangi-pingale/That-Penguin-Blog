@@ -1,0 +1,117 @@
+body{
+    background-image: url('/images/antartica.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    margin: 0;
+    z-index: -1;
+}
+
+.header{
+    position: fixed;
+    width: 80%;
+    left: 10%;
+    height: 60px;
+    align-items: center;
+    color: aliceblue;
+
+    display: flex;
+    justify-content: space-around;
+
+    /* From https://css.glass */
+    /* background: rgba(0, 0, 0, 0.46); */
+    background: rgba(0, 0, 0, 0.62);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(14.4px);
+    -webkit-backdrop-filter: blur(14.4px);
+    border: 1px solid rgba(0, 0, 0, 0.19);
+
+}
+
+.logo-and-title{
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.logo{
+    height: 30px;
+    width:30px;
+    border-radius: 50%;
+    border: 2px solid red;
+    padding: 2px;
+}
+
+.nav > a{
+    color: aliceblue;
+}
+
+
+
+.content{
+    padding-top: 100px;
+
+}
+
+.main-content{
+    height: 70vh;
+    width: 100%;
+    /* From https://css.glass */
+    /* background: rgba(220, 104, 56, 0.31); */
+    /* background: rgba(1, 87, 155, 0.31); */
+    background: rgba(179, 229, 252,0.31);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(6.4px);
+    -webkit-backdrop-filter: blur(6.4px);
+    border: 1px solid rgba(220, 104, 56, 0.19);
+}
+
+.main-content > h1{
+    text-align: center;
+    font-size: 40px;
+  font-weight: 600;
+  background-image: radial-gradient(rgb(176, 29, 29), rgb(52, 1, 54));
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.post-dashboard{
+    display: flex;
+    justify-content: center;
+}
+
+.grid-container{
+    display: grid;
+    width: 80%;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.options-flex{
+    display: flex;
+    justify-content: space-around;
+}
+
+.new-blog{
+    text-align: center;
+    font-size: large;
+    font-weight: 500;
+}
+
+footer{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    color: aliceblue;
+    background-color: rgba(0, 0, 0, 0.62)
+
+}
+
